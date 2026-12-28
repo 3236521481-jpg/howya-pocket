@@ -14,7 +14,7 @@ const catalog={
  milk:['snack','牛奶','🥛',15,'精力 +30'],juice:['snack','西瓜汁','🍉',20,'精力 +20 · 开心 +20'],
  aurora:['room','北极光','🌌',100,'湖边极光'],sakura:['room','樱花雨','🌸',80,'花瓣飘落']
 }
-function baby(now){return {name:'栗栗',food:56,joy:55,energy:78,clean:72,wake:0,days:0,last:0,coins:0,gift:0,updated:now,look:{},bag:{}}}
+function baby(now){return {name:'胡子树大笨蛋',food:56,joy:55,energy:78,clean:72,wake:0,days:0,last:0,coins:0,gift:0,updated:now,look:{},bag:{}}}
 function tick(p,n){
  if(n<=p.updated)return
  const h=(n-p.updated)/36e5,s=Math.max(0,Math.min(h,(p.wake-p.updated)/36e5)),a=h-s
@@ -74,7 +74,7 @@ header{height:50px}
 header .round{margin-left:auto}
 .ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .row{margin-top:10px}
-#nameBtn{font-size:1.65rem;font-weight:800;display:flex;align-items:center;gap:6px;min-width:0;max-width:65%;text-shadow:0 2px 8px #11163d88}
+#nameBtn{font-size:clamp(1.125rem,6.1vw,1.65rem);font-weight:800;display:flex;align-items:center;gap:6px;min-width:0;max-width:65%;text-shadow:0 2px 8px #11163d88}
 #name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #nameBtn .ico{width:17px;flex:none}
 .gift{background:linear-gradient(#ffeb96,#ffb958);color:#48250a;padding:0 13px}
@@ -162,7 +162,7 @@ input{width:100%;border:1px solid #fff4;padding:14px;background:#0a193966;border
 </svg>
 <main>
 <header><strong class="logo">HOWYA</strong><button class="round" id="share"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V2M7 7l5-5 5 5M6 10H4v11h16V10h-2"/></svg>邀请朋友</button><div class="round" aria-label="金币">🪙 <b id="balance">0</b></div></header>
-<div class="row"><button id="nameBtn" aria-label="修改小猴的名字"><span id="name">栗栗</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 21l1-6L17 2l5 5-13 13-6 1ZM14 5l5 5"/></svg></button><button class="gift" id="gift">🎁 领 100 金币</button></div>
+<div class="row"><button id="nameBtn" aria-label="修改小猴的名字"><span id="name">胡子树大笨蛋</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 21l1-6L17 2l5 5-13 13-6 1ZM14 5l5 5"/></svg></button><button class="gift" id="gift">🎁 领 100 金币</button></div>
 <section id="scene">
 <div id="speak" role="status">来陪我摘星星吧！</div>
 <button id="hug" aria-label="摸摸头">
