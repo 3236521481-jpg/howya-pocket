@@ -180,7 +180,10 @@ input{width:100%;border:1px solid #fff4;padding:14px;background:#0a193966;border
 .plush[data-actor=monkey]{--pos:0 0}.plush[data-actor=boy]{--pos:50% 0}.plush[data-actor=girl]{--pos:100% 0}
 .plush[data-actor=panda]{--pos:0 100%}.plush[data-actor=bunny]{--pos:50% 100%}.plush[data-actor=fox]{--pos:100% 100%}
 .plush[data-coat=jumper]{--pose:var(--jumper)}.plush[data-coat=sailor]{--pose:var(--sailor)}
-.plush::before,.plush::after{position:absolute;inset:0;content:"";background:var(--pose) var(--pos)/300% 200% no-repeat}
+.plush,.plush::before,.plush::after{background:var(--pose) var(--pos)/300% 200% no-repeat}
+.plush::before,.plush::after{position:absolute;inset:0;content:""}
+.plush::before{display:none;-webkit-mask-image:linear-gradient(#000 46%,transparent 58%);mask-image:linear-gradient(#000 46%,transparent 58%)}
+.plush:is([data-skin=snow],[data-skin=berry]):not([data-actor=boy],[data-actor=girl])::before{display:block}
 .plush::after{background-image:var(--sleep);opacity:0;-webkit-mask-image:linear-gradient(#000 51%,transparent 57%);mask-image:linear-gradient(#000 51%,transparent 57%)}
 @keyframes blinkLids{0%,94%,100%{opacity:0}95%,98%{opacity:1}}
 #friend:not(.sleeping)::after{animation:blinkLids 4.3s infinite}
@@ -189,8 +192,6 @@ input{width:100%;border:1px solid #fff4;padding:14px;background:#0a193966;border
 .plush[data-skin=berry]{filter:drop-shadow(0 0 9px #c988ff)}
 .plush[data-skin=snow]:not([data-actor=boy],[data-actor=girl])::before,.plush[data-skin=snow]:not([data-actor=boy],[data-actor=girl])::after{filter:saturate(.32)}
 .plush[data-skin=berry]:not([data-actor=boy],[data-actor=girl])::before,.plush[data-skin=berry]:not([data-actor=boy],[data-actor=girl])::after{filter:hue-rotate(-104deg)}
-.plush .fabric{position:absolute;inset:0;background:var(--pose) var(--pos)/300% 200% no-repeat;clip-path:inset(59.5% 24.5% 15.5% round 7%)}
-.plush[data-actor=fox] .fabric{clip-path:inset(59.5% 31.5% 15.5% 17.5% round 7%)}
 .plush .bathHint{top:67%;left:4%;font-size:min(4svh,8vw,31px)}
 .plush .heart{top:12%;right:3%;font-size:min(4svh,9vw,34px);animation:rise 1.2s ease-out forwards}
 .plush i{display:block;position:absolute;font-style:normal;line-height:1;z-index:1;filter:drop-shadow(0 2px 2px #18234555)}
@@ -363,9 +364,6 @@ function outfit(el,id){
  const gear=pet.look.gear==='crown'?'👑':pet.look.gear==='sprout'?'🌱':pet.days>=7?'⭐':pet.days>=3?'🌱':''
  const skin=pet.look.skin==='berry'?'🫐':pet.look.skin==='snow'?'❄️':''
  clearBox(el)
- if(skin && pet.look.clothes && id!=='boy' && id!=='girl'){
-   const cloth=document.createElement('span');cloth.className='fabric';el.append(cloth)
- }
  for(const [style,text] of [['headwear',gear],['badge',skin],['rest',pet.wake?'💤':''],['bathHint',pet.clean<35?'🫧':''],['heart',el.id==='friend' && say && !pet.wake?'💗':'']]){
     if(text){const icon=document.createElement('i');icon.className=style;icon.textContent=text;el.append(icon)}
  }
