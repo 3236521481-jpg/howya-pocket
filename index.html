@@ -3,7 +3,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HOWYA · 口袋小猴</title>
 <meta name="description" content="领养属于你的小猴，一起摘星星，洗泡泡澡，在森林里慢慢长大。">
-<meta name="theme-color" content="#111740">
+<meta name="theme-color" content="#13173f">
+<!-- mobile-app -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./monkey-180.png">
+<link rel="icon" type="image/png" href="./monkey-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="口袋小猴">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- /mobile-app -->
 <script id="model">
 const day=t=>{const d=new Date(t);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
 const catalog={
@@ -160,8 +169,26 @@ input{width:100%;border:1px solid #fff4;padding:14px;background:#0a193966;border
 <path fill="url(#hill)" d="M0 490Q228 546 387 563Q600 491 825 566Q1080 490 1200 513V1020H0Z"/>
 <g id="plants"></g><g id="petals"></g>
 </svg>
+<!-- mobile-app -->
+<style>
+#install[hidden],#addApp[hidden]{display:none}
+#install{color:var(--mint);padding:0 11px;gap:4px}
+header .round{margin-left:0}
+header .logo{margin-right:auto}
+header .round{padding:0 11px}
+#installInfo h3{font-size:1rem;color:var(--mint);margin:18px 0 8px}
+#installInfo ol{list-style:none;counter-reset:step;padding:0;display:grid;gap:12px}
+#installInfo li{padding-left:34px;position:relative}
+#installInfo li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;background:#84f5db26;color:var(--mint);font-weight:bold;border-radius:50%;font-size:.9rem;text-align:center;width:24px;line-height:24px}
+#installInfo .installSubtitle{font-size:.85rem;color:#d4e4fa}
+#inChat p{margin-bottom:0}
+@media(max-width:425px){#install .ico{display:none}header{gap:6px}header .round,#install{padding:0 10px}}
+@media(max-width:374px){header .round,#install{padding:0 8px}#share span{display:none}#share{min-width:44px}.logo{font-size:1.06rem}}
+@media(display-mode:standalone){#install{display:none}main{min-height:100dvh}}
+</style>
+<!-- /mobile-app -->
 <main>
-<header><strong class="logo">HOWYA</strong><button class="round" id="share"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V2M7 7l5-5 5 5M6 10H4v11h16V10h-2"/></svg>邀请朋友</button><div class="round" aria-label="金币">🪙 <b id="balance">0</b></div></header>
+<header><strong class="logo">HOWYA</strong><!-- mobile-app --><button class="round" id="install" aria-label="添加到桌面"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 11h6m-3-3v6m-1 5h2"/></svg>装到桌面</button><!-- /mobile-app --><button class="round" id="share" aria-label="邀请朋友"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V2M7 7l5-5 5 5M6 10H4v11h16V10h-2"/></svg><span>邀请朋友</span></button><div class="round" aria-label="金币">🪙 <b id="balance">0</b></div></header>
 <div class="row"><button id="nameBtn" aria-label="修改小猴的名字"><span id="name">胡子树大笨蛋</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 21l1-6L17 2l5 5-13 13-6 1ZM14 5l5 5"/></svg></button><button class="gift" id="gift">🎁 领 100 金币</button></div>
 <section id="scene">
 <div id="speak" role="status">来陪我摘星星吧！</div>
@@ -202,6 +229,24 @@ input{width:100%;border:1px solid #fff4;padding:14px;background:#0a193966;border
 <button class="primary" id="store"><svg viewBox="0 0 24 24" class="ico"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>森林商店和背包</button>
 <div class="note" id="save">养成进度保存在这个浏览器里</div>
 </main></div>
+<!-- mobile-app -->
+<dialog id="installInfo" aria-labelledby="installTitle">
+<div class="line" style="border:none;padding:0">
+<img src="./monkey-180.png" width="60" height="60" alt="" style="border-radius:16px">
+<div><h2 id="installTitle">口袋小猴</h2><span class="installSubtitle">从桌面一键回到森林</span></div>
+<button class="close" aria-label="关闭">×</button>
+</div>
+<div id="inChat" hidden>
+<p>在微信里，先点右上角「···」，用手机浏览器打开。也可以复制链接到浏览器。</p>
+<input id="appURL" aria-label="游戏网址" readonly>
+<button class="primary" id="copyApp">复制链接</button>
+</div>
+<div id="howToInstall"></div>
+<button id="addApp" class="primary" hidden>安装口袋小猴</button>
+<p id="cacheHint" class="note" role="status"></p>
+<p class="note">建议先添加到桌面，再从桌面开始养。微信、浏览器和桌面版可能各有一份存档。</p>
+</dialog>
+<!-- /mobile-app -->
 <dialog id="nickname"><form id="naming"><div class="row"><h2>给小猴起个名字</h2><button type="button" class="close" aria-label="关闭">×</button></div><input id="draft" required maxlength="16" aria-label="小猴名字" autocomplete="off"><button class="primary" type="submit">就叫这个</button></form></dialog>
 <dialog id="closet"><div class="row"><h2>森林商店</h2><b id="wallet"></b><button class="close" aria-label="关闭">×</button></div><div id="dummy"></div><div class="tabs" id="tabs"></div><p id="report" role="status"></p><div id="products"></div><p class="note">香蕉一直免费。装扮可反复穿戴，零食吃一份少一份。</p></dialog>
 <dialog id="invite"><div class="row"><h2>邀请朋友养小猴</h2><button class="close" aria-label="关闭">×</button></div><p>发给朋友，大家各养一只。链接只包含游戏网址。</p><input id="url" aria-label="游戏地址" readonly><button class="primary" id="copy">复制链接</button><p class="note" id="help">在微信里可点右上角的「···」发给朋友。也可以复制链接，用 Safari 或其他浏览器打开。</p></dialog>
@@ -344,4 +389,69 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();dr
 setInterval(draw,15000)
 draw()
 </script>
+<!-- mobile-app -->
+<script>
+;(()=>{
+ const install = $('install'), sheet = $('installInfo'), add = $('addApp')
+ const standalone = matchMedia('(display-mode: standalone)')
+ const ua = navigator.userAgent
+ const chat = /MicroMessenger/i.test(ua)
+ const apple = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)
+ const android = /Android/i.test(ua)
+ let event
+ function visibility(){
+   const installed = standalone.matches || navigator.standalone===true
+   install.hidden = installed
+   if(installed) $('save').textContent='养成进度保存在这台设备上'
+ }
+ visibility()
+ standalone.addEventListener?.('change',visibility)
+ function steps(platform, list){
+    const title=document.createElement('h3')
+    title.textContent=platform
+    const body=document.createElement('ol')
+    for(const step of list){const li=document.createElement('li');li.textContent=step;body.appendChild(li)}
+    $('howToInstall').append(title,body)
+ }
+ if(!android)steps('iPhone · Safari',['点「共享」，或先打开页面菜单再点「共享」。','选「添加到主屏幕」。','打开「作为网页 App 打开」，点「添加」。'])
+ if(!apple)steps('安卓 · Chrome',['点右上角「⋮」，选「添加到主屏幕」或「安装并创建快捷方式」。','点「安装」，再从桌面打开。'])
+ $('inChat').hidden=!chat
+ $('appURL').value=link
+ $('copyApp').onclick=async()=>{
+   try{await navigator.clipboard.writeText(link);$('copyApp').textContent='已复制，去浏览器粘贴'}
+   catch{$('appURL').focus();$('appURL').select();$('copyApp').textContent='长按上方网址复制'}
+ }
+ install.onclick=()=>sheet.showModal()
+ window.addEventListener('beforeinstallprompt',e=>{
+   if(chat||apple)return
+   e.preventDefault()
+   event=e
+   add.hidden=false
+ })
+ add.onclick=async()=>{
+   if(!event)return
+   const prompt=event
+   event=undefined
+   add.hidden=true
+   try{
+     await prompt.prompt()
+     if((await prompt.userChoice).outcome==='accepted' && sheet.open)sheet.close()
+   }catch{ $('cacheHint').textContent='请从浏览器菜单手动添加。' }
+ }
+ window.addEventListener('appinstalled',()=>{
+    install.hidden=true
+    if(sheet.open)sheet.close()
+    cheer('桌面见！','🌱')
+ })
+ const hint=$('cacheHint')
+ if('serviceWorker' in navigator){
+    hint.textContent='正在准备离线游戏…'
+    navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+      .then(()=>navigator.serviceWorker.ready)
+      .then(()=>{hint.textContent='当前浏览器已备好离线游戏。首次从桌面启动时请保持联网。'})
+      .catch(()=>{hint.textContent='当前浏览器可联网游玩。'})
+ }else hint.textContent='当前浏览器可联网游玩。'
+})()
+</script>
+<!-- /mobile-app -->
 </body></html>
