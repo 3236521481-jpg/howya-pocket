@@ -23,7 +23,11 @@ const catalog={
  milk:['snack','牛奶','🥛',15,'精力 +30'],juice:['snack','西瓜汁','🍉',20,'精力 +20 · 开心 +20'],
  aurora:['room','北极光','🌌',100,'湖边极光'],sakura:['room','樱花雨','🌸',80,'花瓣飘落']
 }
-function baby(now){return {name:'胡子树大笨蛋',food:56,joy:55,energy:78,clean:72,wake:0,days:0,last:0,coins:0,gift:0,updated:now,look:{},bag:{}}}
+const cast={monkey:'星糖小猴',boy:'松果男孩',girl:'草莓女孩',panda:'栗子小熊猫',bunny:'奶霜垂耳兔',fox:'枫糖小狐',classic:'经典小猴'}
+function validChoice(id){return typeof id==='string' && Object.prototype.hasOwnProperty.call(cast,id)}
+function companion(p){return validChoice(p.companionID)?p.companionID:'classic'}
+function choose(p,id){if(!validChoice(id))return false;p.companionID=id;return true}
+function baby(now){return {name:'胡子树大笨蛋',companionID:'monkey',food:56,joy:55,energy:78,clean:72,wake:0,days:0,last:0,coins:0,gift:0,updated:now,look:{},bag:{}}}
 function tick(p,n){
  if(n<=p.updated)return
  const h=(n-p.updated)/36e5,s=Math.max(0,Math.min(h,(p.wake-p.updated)/36e5)),a=h-s
@@ -143,6 +147,63 @@ input{width:100%;border:1px solid #fff4;padding:14px;background:#0a193966;border
 #mini{width:130px;margin:auto;display:block;overflow:visible}
 @media(max-height:730px){#scene{min-height:242px;padding:6px 0}#hug{min-width:142px;width:25svh}.row{margin:0}nav{margin:9px 0}.stats{padding:12px}.details{margin-top:9px;padding-top:9px}nav button{padding:5px 0}.note{margin-top:7px}}
 @media(max-width:370px){.bar{gap:9px}.bar .lineup{display:flex;flex-direction:column}main{padding-left:12px;padding-right:12px}header .round{padding:0 9px}}
+[hidden]{display:none!important}
+.actions{display:grid;grid-template-columns:1fr 1.38fr;gap:10px}
+#switch{background:#263e68;color:var(--mint);border:1px solid #87e9fc66}
+#gallery{background:radial-gradient(ellipse at 50% 24%,#425787 0%,#20345e 47%,#121e42 100%);padding:15px}
+#gallery .row{margin-top:0}
+#gallery h2{font-size:1.22rem}
+#portrait{display:grid;place-items:center;margin:auto;position:relative;width:min(48vw,23svh,215px);aspect-ratio:1;background:radial-gradient(circle,#b1e9ff55,#d4f8ff08 70%,transparent);border-radius:50%;border:1px solid #dbf5ff30}
+#portrait svg,#portrait .plush{width:96%}
+#chosenName{text-align:center;font-size:1.12rem;margin:8px auto 4px;display:block}
+#gallery .note{font-size:.8rem;margin:0 0 12px}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#choices button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.86rem;border:1px solid #def7ff38;background:#dff5ff10;border-radius:18px;padding:7px 0;gap:4px}
+#choices button[aria-pressed=true]{background:#92ffce22;box-shadow:inset 0 0 0 1px var(--mint);border-color:var(--mint);color:var(--mint)}
+#choices button[aria-pressed=true]:after{content:"✓";position:absolute;top:5px;right:5px;font-size:13px;color:#0d4047;background:var(--mint);border-radius:50%;width:20px;height:20px}
+#choices button .plush{width:min(20vw,10.8svh,91px)}
+#choices button[value=classic]{grid-column:1/-1;flex-direction:row;gap:10px}
+#choices svg{width:41px}
+#choose{margin-top:12px}
+@media(max-height:670px){
+ #gallery{padding:10px}
+ #portrait{width:min(19svh,112px)}
+ #gallery .note{margin-bottom:6px}
+ #choices{gap:5px}
+ #choices button{padding:4px 0}
+ #choices button .plush{width:min(17vw,9svh)}
+ #gallery #choose{min-height:45px;margin-top:7px}
+ #choices svg{width:32px}
+ #chosenName{margin:2px auto}
+}
+.plush{--day:url("forest-day.webp");--sleep:url("forest-sleep.webp");--jumper:url("forest-jumper.webp");--sailor:url("forest-sailor.webp");--pose:var(--day);display:block;position:relative;width:100%;aspect-ratio:1;filter:drop-shadow(0 7px 6px #0b163e50)}
+.plush[data-actor=monkey]{--pos:0 0}.plush[data-actor=boy]{--pos:50% 0}.plush[data-actor=girl]{--pos:100% 0}
+.plush[data-actor=panda]{--pos:0 100%}.plush[data-actor=bunny]{--pos:50% 100%}.plush[data-actor=fox]{--pos:100% 100%}
+.plush[data-coat=jumper]{--pose:var(--jumper)}.plush[data-coat=sailor]{--pose:var(--sailor)}
+.plush::before,.plush::after{position:absolute;inset:0;content:"";background:var(--pose) var(--pos)/300% 200% no-repeat}
+.plush::after{background-image:var(--sleep);opacity:0;-webkit-mask-image:linear-gradient(#000 51%,transparent 57%);mask-image:linear-gradient(#000 51%,transparent 57%)}
+@keyframes blinkLids{0%,94%,100%{opacity:0}95%,98%{opacity:1}}
+#friend:not(.sleeping)::after{animation:blinkLids 4.3s infinite}
+.plush.sleeping::after{opacity:1}
+.plush[data-skin=snow]{filter:drop-shadow(0 0 9px #84eeff)}
+.plush[data-skin=berry]{filter:drop-shadow(0 0 9px #c988ff)}
+.plush[data-skin=snow]:not([data-actor=boy],[data-actor=girl])::before,.plush[data-skin=snow]:not([data-actor=boy],[data-actor=girl])::after{filter:saturate(.32)}
+.plush[data-skin=berry]:not([data-actor=boy],[data-actor=girl])::before,.plush[data-skin=berry]:not([data-actor=boy],[data-actor=girl])::after{filter:hue-rotate(-104deg)}
+.plush .fabric{position:absolute;inset:0;background:var(--pose) var(--pos)/300% 200% no-repeat;clip-path:inset(59.5% 24.5% 15.5% round 7%)}
+.plush[data-actor=fox] .fabric{clip-path:inset(59.5% 31.5% 15.5% 17.5% round 7%)}
+.plush .bathHint{top:67%;left:4%;font-size:min(4svh,8vw,31px)}
+.plush .heart{top:12%;right:3%;font-size:min(4svh,9vw,34px);animation:rise 1.2s ease-out forwards}
+.plush i{display:block;position:absolute;font-style:normal;line-height:1;z-index:1;filter:drop-shadow(0 2px 2px #18234555)}
+.plush .headwear{font-size:min(6.5svh,13vw,58px);left:56%;top:-1%;transform:rotate(14deg)}
+.plush .badge{left:19%;top:20%;font-size:min(4svh,8vw,32px)}
+.plush .rest{right:1%;top:9%;font-size:min(4svh,9vw,34px)}
+#dummy .plush{width:130px;margin:auto}
+#dummy .headwear{font-size:27px}
+#dummy .badge,#dummy .rest{font-size:17px}
+#friend{margin:auto;max-width:100%}
+#friend[data-stage="1"]{width:94%}
+#friend[data-stage="2"]{width:97%}
+@media(max-width:360px){#choices button{font-size:.77rem}.actions{gap:6px}.actions .primary{font-size:.88rem;gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <body><div id="world">
@@ -189,10 +250,11 @@ header .round{padding:0 11px}
 <!-- /mobile-app -->
 <main>
 <header><strong class="logo">HOWYA</strong><!-- mobile-app --><button class="round" id="install" aria-label="添加到桌面"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 11h6m-3-3v6m-1 5h2"/></svg>装到桌面</button><!-- /mobile-app --><button class="round" id="share" aria-label="邀请朋友"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V2M7 7l5-5 5 5M6 10H4v11h16V10h-2"/></svg><span>邀请朋友</span></button><div class="round" aria-label="金币">🪙 <b id="balance">0</b></div></header>
-<div class="row"><button id="nameBtn" aria-label="修改小猴的名字"><span id="name">胡子树大笨蛋</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 21l1-6L17 2l5 5-13 13-6 1ZM14 5l5 5"/></svg></button><button class="gift" id="gift">🎁 领 100 金币</button></div>
+<div class="row"><button id="nameBtn" aria-label="修改伙伴的名字"><span id="name">胡子树大笨蛋</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 21l1-6L17 2l5 5-13 13-6 1ZM14 5l5 5"/></svg></button><button class="gift" id="gift">🎁 领 100 金币</button></div>
 <section id="scene">
 <div id="speak" role="status">来陪我摘星星吧！</div>
 <button id="hug" aria-label="摸摸头">
+<span id="friend" class="plush" hidden aria-hidden="true"></span>
 <svg id="pet" viewBox="0 0 280 265" aria-hidden="true">
 <ellipse cx="140" cy="243" rx="96" ry="14" fill="#101331" opacity=".4"/>
 <g stroke="var(--ink)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="var(--fur)">
@@ -223,17 +285,17 @@ header .round{padding:0 11px}
 </section>
 <section class="glass stats"><div class="bar" id="meters"></div>
 <div class="details"><strong id="stage">小奶猴</strong><span id="days"></span></div></section>
-<nav aria-label="照顾小猴">
+<nav aria-label="照顾伙伴">
 <button id="feed"><span>🍌</span>喂香蕉</button><button id="play"><span>⭐</span>摘星星</button><button id="wash"><span>🫧</span>泡泡澡</button><button id="nap"><span>🌙</span>哄睡</button>
 </nav>
-<button class="primary" id="store"><svg viewBox="0 0 24 24" class="ico"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>森林商店和背包</button>
+<div class="actions"><button class="primary" id="switch"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2M16 4q7 4 0 8m2 3q4 0 4 5"/></svg>换形象</button><button class="primary" id="store"><svg viewBox="0 0 24 24" class="ico"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>商店和背包</button></div>
 <div class="note" id="save">养成进度保存在这个浏览器里</div>
 </main></div>
 <!-- mobile-app -->
 <dialog id="installInfo" aria-labelledby="installTitle">
 <div class="line" style="border:none;padding:0">
 <img src="./monkey-180.png" width="60" height="60" alt="" style="border-radius:16px">
-<div><h2 id="installTitle">口袋小猴</h2><span class="installSubtitle">从桌面一键回到森林</span></div>
+<div><h2 id="installTitle">口袋小猴</h2><span class="installSubtitle">从桌面回到森林</span></div>
 <button class="close" aria-label="关闭">×</button>
 </div>
 <div id="inChat" hidden>
@@ -247,9 +309,15 @@ header .round{padding:0 11px}
 <p class="note">建议先添加到桌面，再从桌面开始养。微信、浏览器和桌面版可能各有一份存档。</p>
 </dialog>
 <!-- /mobile-app -->
-<dialog id="nickname"><form id="naming"><div class="row"><h2>给小猴起个名字</h2><button type="button" class="close" aria-label="关闭">×</button></div><input id="draft" required maxlength="16" aria-label="小猴名字" autocomplete="off"><button class="primary" type="submit">就叫这个</button></form></dialog>
+<dialog id="gallery" aria-labelledby="galleryTitle">
+<div class="row"><h2 id="galleryTitle">换形象</h2><button class="close" aria-label="取消">×</button></div>
+<div id="portrait"></div><strong id="chosenName" aria-live="polite"></strong>
+<p class="note">自由切换，保留名字、金币、装扮和成长进度。</p>
+<div id="choices"></div><button class="primary" id="choose">确定使用</button>
+</dialog>
+<dialog id="nickname"><form id="naming"><div class="row"><h2>给伙伴起个名字</h2><button type="button" class="close" aria-label="关闭">×</button></div><input id="draft" required maxlength="16" aria-label="伙伴名字" autocomplete="off"><button class="primary" type="submit">就叫这个</button></form></dialog>
 <dialog id="closet"><div class="row"><h2>森林商店</h2><b id="wallet"></b><button class="close" aria-label="关闭">×</button></div><div id="dummy"></div><div class="tabs" id="tabs"></div><p id="report" role="status"></p><div id="products"></div><p class="note">香蕉一直免费。装扮可反复穿戴，零食吃一份少一份。</p></dialog>
-<dialog id="invite"><div class="row"><h2>邀请朋友养小猴</h2><button class="close" aria-label="关闭">×</button></div><p>发给朋友，大家各养一只。链接只包含游戏网址。</p><input id="url" aria-label="游戏地址" readonly><button class="primary" id="copy">复制链接</button><p class="note" id="help">在微信里可点右上角的「···」发给朋友。也可以复制链接，用 Safari 或其他浏览器打开。</p></dialog>
+<dialog id="invite"><div class="row"><h2>邀请朋友</h2><button class="close" aria-label="关闭">×</button></div><p>发给朋友，大家各选一个伙伴。链接只包含游戏网址。</p><input id="url" aria-label="游戏地址" readonly><button class="primary" id="copy">复制链接</button><p class="note" id="help">在微信里可点右上角的「···」发给朋友。也可以复制链接，用 Safari 或其他浏览器打开。</p></dialog>
 <script>
 const $=id=>document.getElementById(id),key='howya.pocket.v1'
 // Some mobile browser shells expose the dialog element without its methods.
@@ -286,14 +354,74 @@ function petVoice(){
  if(pet.joy<70)return '陪我一起摘星星吧！'
  return '和你待在一起，好开心！'
 }
+function outfit(el,id){
+ el.dataset.actor=id
+ el.dataset.coat=pet.look.clothes||''
+ el.dataset.skin=pet.look.skin||''
+ el.dataset.stage=pet.days>=7?3:pet.days>=3?2:1
+ el.classList.toggle('sleeping',!!pet.wake)
+ const gear=pet.look.gear==='crown'?'👑':pet.look.gear==='sprout'?'🌱':pet.days>=7?'⭐':pet.days>=3?'🌱':''
+ const skin=pet.look.skin==='berry'?'🫐':pet.look.skin==='snow'?'❄️':''
+ clearBox(el)
+ if(skin && pet.look.clothes && id!=='boy' && id!=='girl'){
+   const cloth=document.createElement('span');cloth.className='fabric';el.append(cloth)
+ }
+ for(const [style,text] of [['headwear',gear],['badge',skin],['rest',pet.wake?'💤':''],['bathHint',pet.clean<35?'🫧':''],['heart',el.id==='friend' && say && !pet.wake?'💗':'']]){
+    if(text){const icon=document.createElement('i');icon.className=style;icon.textContent=text;el.append(icon)}
+ }
+}
+function portrait(id,wear=true){
+ if(id!=='classic'){
+    const el=document.createElement('span')
+    el.className='plush';el.dataset.actor=id
+    el.setAttribute('aria-hidden','true')
+    if(wear)outfit(el,id)
+    return el
+ }
+ const svg=$('pet').cloneNode(true)
+ svg.removeAttribute('id');svg.removeAttribute('hidden')
+ svg.querySelectorAll('[id]').forEach(el=>{if(['dream','doze','grin'].includes(el.id))el.style.display='none';el.removeAttribute('id')})
+ svg.classList.remove('happy','sleep')
+ return svg
+}
+let pending
+function preview(id){
+ pending=id
+ clearBox($('portrait'),portrait(id))
+ $('chosenName').textContent=cast[id]
+ $('choose').textContent='确定使用'+cast[id]
+ for(const button of $('choices').children)button.setAttribute('aria-pressed',button.value===id)
+}
+$('switch').onclick=()=>{
+ clearBox($('choices'))
+ for(const [id,name] of Object.entries(cast)){
+   const b=document.createElement('button')
+   b.value=id;b.onclick=()=>preview(id)
+   b.append(portrait(id,false),document.createTextNode(name))
+   $('choices').appendChild(b)
+ }
+ preview(companion(pet))
+ $('gallery').showModal()
+ $('gallery').scrollTop=0
+}
+$('choose').onclick=()=>{
+ if(!choose(pet,pending))return
+ save();$('gallery').close();draw()
+}
 function draw(){
  tick(pet,Date.now())
  const {look,wake,days}=pet,got=day(Date.now())<=pet.gift
+ const actor=companion(pet)
+ $('pet').toggleAttribute('hidden',actor!=='classic')
+ $('friend').hidden=actor==='classic'
+ if(actor!=='classic')outfit($('friend'),actor)
+ $('switch').setAttribute('aria-label','换形象，当前'+cast[actor])
+ $('switch').disabled=!!game
  $('name').textContent=pet.name
  $('gift').disabled=got;$('gift').textContent=got?'今日已领取':'🎁 领 100 金币'
  $('balance').textContent=pet.coins
  $('speak').textContent=game?(game==='wash'?'戳破泡泡，给我洗个澡':'点亮每一颗星星')+' · 剩 '+$('targets').children.length+' 个':say||petVoice()
- $('stage').textContent=days>=7?'✦ 星光守护者':days>=3?'🌱 森林小探险家':'小奶猴'
+ $('stage').textContent=days>=7?'✦ 星光守护者':days>=3?'🌱 森林小探险家':(actor==='classic'||actor==='monkey'?'小奶猴':cast[actor])
  $('days').textContent='陪伴 '+days+' 天'+(days>=7?' · 已长成':' · 再 '+((days<3?3:7)-days)+' 天长大')
  for(const [id] of stats){$(id).textContent=Math.round(pet[id]);$(id+'fill').style.width=pet[id]+'%'}
  document.body.style.setProperty('--fur',({snow:'#f7f0dc',berry:'#9969d6'})[look.skin]||'#ae5c27')
@@ -318,7 +446,7 @@ function cheer(line,icon='💗'){
 function doAction(a){
  const ok=act(pet,a,Date.now())
  if(ok)save()
- const msg={feed:['好甜！尾巴都翘起来了。','🍌'],play:['摘到三颗星，分你一颗！','🌟'],wash:['毛毛洗得香喷喷的！','🫧'],nap:['晚安，我去梦里找你。','🌙'],wake:['伸伸懒腰，醒啦！','🌞'],gift:['今天的 100 金币已收到！','🪙']}
+ const msg={feed:['好甜！这口香蕉真好吃。','🍌'],play:['摘到三颗星，分你一颗！','🌟'],wash:['洗好啦，香喷喷的！','🫧'],nap:['晚安，我去梦里找你。','🌙'],wake:['伸伸懒腰，醒啦！','🌞'],gift:['今天的 100 金币已收到！','🪙']}
  if(ok)cheer(...msg[a]);else cheer(pet.wake?'我在睡觉，先叫醒我吧。':a==='feed'?'已经吃饱啦。':petVoice(),'💭')
 }
 for(const id of ['play','wash'])$(id).onclick=()=>{
@@ -347,13 +475,13 @@ $('naming').onsubmit=e=>{e.preventDefault();const n=$('draft').value.trim();if(!
 function showShop(msg=''){
  $('report').textContent=msg
  $('wallet').textContent='🪙 '+pet.coins
- const preview=$('pet').cloneNode(true)
- preview.id='mini';preview.querySelectorAll('[id]').forEach(el=>{if(['dream','doze','grin'].includes(el.id))el.style.display='none';el.removeAttribute('id')})
- preview.classList.remove('happy','sleep');clearBox($('dummy'),preview)
+ const mini=portrait(companion(pet))
+ mini.id='mini';clearBox($('dummy'),mini)
  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.value===tab)
  clearBox($('products'))
- for(const [id,[type,title,icon,cost,desc]] of Object.entries(catalog)){
+ for(const [id,[type,title,icon,cost,detail]] of Object.entries(catalog)){
  if(type!==tab)continue
+ const desc=type==='skin' && ['boy','girl'].includes(companion(pet))?(id==='snow'?'冰蓝光晕和雪花发饰':'莓紫光晕和莓果发饰'):detail
  const qty=pet.bag[id]||0,snack=type==='snack'
  let row=document.createElement('div');row.className='line'
  row.innerHTML='<span>'+icon+'</span><div><b>'+title+'</b><small>'+desc+(snack?' · 有 '+qty+' 份':'')+'</small></div>'

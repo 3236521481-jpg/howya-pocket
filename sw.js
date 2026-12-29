@@ -1,8 +1,9 @@
 // Cache only the public game files. Each player saves locally, outside this cache.
 const prefix = 'howya-pocket-shell-'
-const version = prefix + '1'
+const version = prefix + '2'
 const home = self.registration.scope
-const assets = ['', 'manifest.webmanifest', 'monkey-180.png', 'monkey-192.png', 'monkey-512.png']
+const assets = ['', 'manifest.webmanifest', 'monkey-180.png', 'monkey-192.png', 'monkey-512.png',
+    'forest-day.webp','forest-sleep.webp','forest-jumper.webp','forest-sailor.webp']
     .map(name => new URL(name,home).href)
 
 self.addEventListener('install', event => {
